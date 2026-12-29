@@ -12,14 +12,28 @@ import project23 from "../../assets/project-2-3.png";
 import project24 from "../../assets/project-2-4.png";
 import project25 from "../../assets/project-2-5.png";
 
+import project61 from "../../assets/project-6-1.png";
+import project62 from "../../assets/project-6-2.png";
+import project63 from "../../assets/project-6-3.png";
+
+import project71 from "../../assets/project-7-1.png";
+import project72 from "../../assets/project-7-2.png";
+import project73 from "../../assets/project-7-3.png";
+
 import { useState } from "react";
 
 export function Project() {
   const centralImages = [project11, project12, project13];
   const sandeshImages = [project21, project22, project23, project24, project25];
 
+  const shortlistImages = [project61, project62, project63];
+  const docuChatImages = [project71, project72, project73];
+
   const [currentImage, setCurrentImage] = useState(0);
   const [currentSandeshImage, setCurrentSandeshImage] = useState(0);
+
+  const [currentShortlistImage, setCurrentShortlistImage] = useState(0);
+  const [currentDocuChatImage, setCurrentDocuChatImage] = useState(0);
 
   const nextImage = () => {
     setCurrentImage((prev) =>
@@ -43,11 +57,177 @@ export function Project() {
       prev === 0 ? sandeshImages.length - 1 : prev - 1
     );
   };
+
+  const nextShortlistImage = () => {
+    setCurrentShortlistImage((prev) =>
+      prev === shortlistImages.length - 1 ? 0 : prev + 1
+    );
+  };
+
+  const prevShortlistImage = () => {
+    setCurrentShortlistImage((prev) =>
+      prev === 0 ? shortlistImages.length - 1 : prev - 1
+    );
+  };
+
+  const nextDocuChatImage = () => {
+    setCurrentDocuChatImage((prev) =>
+      prev === docuChatImages.length - 1 ? 0 : prev + 1
+    );
+  };
+
+  const prevDocuChatImage = () => {
+    setCurrentDocuChatImage((prev) =>
+      prev === 0 ? docuChatImages.length - 1 : prev - 1
+    );
+  };
   return (
     <Container id="project">
       <h2>My Projects</h2>
 
       <div className="projects">
+
+        {/* Shortlist: job search agent */}
+        <ScrollAnimation animateIn="flipInX">
+          <div className="project">
+
+            <header>
+              <svg
+                width="50"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#23ce6b"
+                strokeWidth="1"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <title>Folder</title>
+
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              </svg>
+
+              <div className="project-links">
+                <a
+                  href="https://github.com/rahul54817"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <img src={githubIcon} alt="GitHub" />
+                </a>
+              </div>
+            </header>
+
+            {/* Image Section */}
+            <div className="project-image">
+              <img
+                src={shortlistImages[currentShortlistImage]}
+                alt="Shortlist job search dashboard"
+              />
+
+              <div className="image-buttons">
+                <button onClick={prevShortlistImage}>Prev</button>
+                <button onClick={nextShortlistImage}>Next</button>
+              </div>
+            </div>
+
+            <div className="body">
+              <h3>Shortlist: Automated Job Search Agent</h3>
+
+              <p>
+                A Python agent that runs every two hours, collects openings
+                from job boards and company career pages, removes duplicates,
+                scores each one against my skills and sends Telegram alerts.
+                A React dashboard tracks applications, companies and
+                follow-ups.
+              </p>
+            </div>
+
+            <footer>
+              <ul className="tech-list">
+                <li>Python</li>
+                <li>ReactJs</li>
+                <li>Supabase</li>
+                <li>PostgreSQL</li>
+                <li>GitHub Actions</li>
+                <li>Telegram Bot</li>
+              </ul>
+            </footer>
+          </div>
+        </ScrollAnimation>
+
+        {/* DocuChat: chat with PDFs (RAG) */}
+        <ScrollAnimation animateIn="flipInX">
+          <div className="project">
+
+            <header>
+              <svg
+                width="50"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#23ce6b"
+                strokeWidth="1"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <title>Folder</title>
+
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              </svg>
+
+              <div className="project-links">
+                <a
+                  href="https://github.com/rahul54817/virallens-docuchat"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <img src={githubIcon} alt="GitHub" />
+                </a>
+              </div>
+            </header>
+
+            {/* Image Section */}
+            <div className="project-image">
+              <img
+                src={docuChatImages[currentDocuChatImage]}
+                alt="DocuChat answering a question with sources"
+              />
+
+              <div className="image-buttons">
+                <button onClick={prevDocuChatImage}>Prev</button>
+                <button onClick={nextDocuChatImage}>Next</button>
+              </div>
+            </div>
+
+            <div className="body">
+              <h3>DocuChat: Chat with Your PDFs (RAG)</h3>
+
+              <p>
+                Upload PDFs and ask questions in plain language. Answers come
+                only from your documents, with the source and page numbers, and
+                it says so when the answer isn't there. Built with vector
+                search on pgvector, private per-user libraries and document
+                versioning.
+              </p>
+            </div>
+
+            <footer>
+              <ul className="tech-list">
+                <li>Next.js</li>
+                <li>TypeScript</li>
+                <li>NodeJs</li>
+                <li>ExpressJs</li>
+                <li>PostgreSQL + pgvector</li>
+                <li>Prisma</li>
+                <li>OpenAI API</li>
+                <li>Docker</li>
+              </ul>
+            </footer>
+          </div>
+        </ScrollAnimation>
 
         {/* Project 1 */}
         <ScrollAnimation animateIn="flipInX">
