@@ -17,6 +17,17 @@ import reactIcon from "../../assets/react-icon.svg";
 import typescriptIcon from "../../assets/typescript-icon.svg";
 import vueIcon from "../../assets/vue-icon.svg";
 import boostrapIcon from "../../assets/bootstrap-icon.svg";
+import awsEC2 from "../../assets/aws/EC2.svg";
+import s3Bucket from "../../assets/aws/Simple Storage Service.svg";
+import lambda from "../../assets/aws/Lambda.svg";
+import awsApiGateway from "../../assets/aws/API Gateway.svg";
+import awsdynamoDB from "../../assets/aws/DynamoDB.svg";
+import awsRDS from "../../assets/aws/RDS.svg";
+import awsSQS from "../../assets/aws/Simple Queue Service.svg";
+import awsSNS from "../../assets/aws/Simple Notification Service.svg";
+import awsClodewatch from "../../assets/aws/CloudWatch.svg";
+import awsIAM from "../../assets/aws/IAM Identity Center.svg";
+import awsVPC from "../../assets/aws/Virtual Private Cloud.svg";
 
 export function Main() {
   return (
@@ -152,6 +163,16 @@ export function Main() {
               "image": [
                 {
                   "src": boostrapIcon,
+                  "width": 20,
+                  "height": 20
+                },
+                {
+                  "src": awsEC2,
+                  "width": 20,
+                  "height": 20
+                },
+                {
+                  "src": s3Bucket,
                   "width": 20,
                   "height": 20
                 },
