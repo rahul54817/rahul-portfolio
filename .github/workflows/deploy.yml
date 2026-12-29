@@ -24,8 +24,3 @@ jobs:
 
       - name: 🛠️ Build Project
         run: CI=false yarn build
-
-      - name: 🚀 Deploy to Vercel
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: npx vercel --prod --yes --token=$VERCEL_TOKEN
