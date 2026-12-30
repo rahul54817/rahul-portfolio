@@ -35,7 +35,7 @@ export const projects: ProjectItem[] = [
   {
     title: "Shortlist: Automated Job Search Agent",
     description:
-      "A Python agent that runs every two hours, collects openings from job boards and company career pages, removes duplicates, scores each one against my skills and sends Telegram alerts. A React dashboard tracks applications, companies and follow-ups.",
+      "A Python agent that runs every two hours, collects openings from job boards and company career pages, removes duplicates, scores each one against my skills and sends Telegram alerts. A React dashboard tracks applications, companies and follow-ups. Includes email-verified sign up, admin approval and role-based access enforced with PostgreSQL row-level security.",
     category: "Automation",
     tech: ["Python", "ReactJs", "Supabase", "PostgreSQL", "GitHub Actions", "Telegram Bot"],
     images: [project61, project62, project63],
